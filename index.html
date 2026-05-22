@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Complicité Couple 💑 — Êtes-vous prêts pour le Bal des Couples de Gloire ?</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap');
+
+  :root {
+    --gold: #C9A84C;
+    --wine: #6B1A2E;
+    --dark: #1A0A10;
+    --cream: #FDF8F0;
+    --light-gold: #F5E6C0;
+    --grey: #7a7a7a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: linear-gradient(135deg, #1A0A10 0%, #3D0E22 50%, #1A0A10 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: radial-gradient(circle at 20% 20%, rgba(201,168,76,0.08) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 80%, rgba(107,26,46,0.15) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  /* Floating hearts */
+  .hearts-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+  .heart-float {
+    position: absolute;
+    font-size: 20px;
+    opacity: 0.06;
+    animation: floatUp linear infinite;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.06; }
+    90% { opacity: 0.06; }
+    100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+  }
+
+  .card {
+    background: var(--cream);
+    border-radius: 24px;
+    max-width: 680px;
+    width: 100%;
+    padding: 48px 44px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,168,76,0.2);
+    position: relative;
+    z-index: 1;
+    animation: fadeIn 0.6s ease;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card-gold-line {
+    height: 4px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    border-radius: 2px;
+    margin-bottom: 32px;
+  }
+
+  /* SCREEN: Intro */
+  .intro-badge {
+    background: linear-gradient(135deg, var(--wine), #8B2240);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 20px;
+  }
+
+  .intro-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--dark);
+    line-height: 1.25;
+    margin-bottom: 10px;
+  }
+
+  .intro-title span { color: var(--wine); }
+
+  .intro-sub {
+    font-size: 15px;
+    color: var(--grey);
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+
+  .intro-emoji { font-size: 56px; display: block; text-align: center; margin: 24px 0; }
+
+  .intro-promise {
+    background: var(--light-gold);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 14px;
+    color: #5a4020;
+    margin-bottom: 32px;
+    font-style: italic;
+  }
+
+  /* SCREEN: Quiz */
+  .progress-wrap { margin-bottom: 28px; }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--grey);
+    margin-bottom: 8px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .progress-bar-bg {
+    height: 8px;
+    background: #e8e0d0;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--wine), var(--gold));
+    border-radius: 4px;
+    transition: width 0.5s cubic-bezier(.4,0,.2,1);
+  }
+
+  .question-num {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .question-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--dark);
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+  .question-emoji { font-size: 32px; margin-bottom: 20px; display: block; }
+
+  .options { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+
+  .option-btn {
+    background: white;
+    border: 2px solid #e5d9c5;
+    border-radius: 14px;
+    padding: 16px 20px;
+    font-size: 15px;
+    color: var(--dark);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s ease;
+    font-family: 'Lato', sans-serif;
+    line-height: 1.4;
+    position: relative;
+    overflow: hidden;
+  }
+  .option-btn:hover {
+    border-color: var(--gold);
+    background: #fffbf2;
+    transform: translateX(4px);
+    box-shadow: 0 4px 16px rgba(201,168,76,0.15);
+  }
+  .option-btn.selected {
+    border-color: var(--wine);
+    background: linear-gradient(135deg, #fdf0f3, #fff8f0);
+    color: var(--wine);
+    font-weight: 700;
+    transform: translateX(4px);
+    box-shadow: 0 4px 20px rgba(107,26,46,0.15);
+  }
+  .option-btn.selected::after {
+    content: '✓';
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--wine);
+    font-weight: 900;
+    font-size: 18px;
+  }
+
+  .option-letter {
+    font-weight: 900;
+    color: var(--gold);
+    margin-right: 10px;
+    font-size: 13px;
+  }
+
+  /* SCREEN: Infos couple */
+  .couple-fields { display: flex; flex-direction: column; gap: 16px; }
+  .field-label { font-size: 13px; font-weight: 700; color: var(--grey); margin-bottom: 6px; letter-spacing: 0.5px; }
+  .field-input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid #e5d9c5;
+    border-radius: 12px;
+    font-size: 15px;
+    font-family: 'Lato', sans-serif;
+    color: var(--dark);
+    background: white;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .field-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.1); }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  /* SCREEN: Result */
+  .result-score-ring {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 24px;
+    position: relative;
+  }
+  .result-score-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .score-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+  .score-pct {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1;
+  }
+  .score-label-sm { font-size: 11px; color: var(--grey); text-transform: uppercase; letter-spacing: 1px; }
+
+  .result-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--dark);
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .result-subtitle {
+    font-size: 16px;
+    color: var(--wine);
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .result-message {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #4a3520;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .cta-box {
+    background: linear-gradient(135deg, var(--wine), #8B2240);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 32px rgba(107,26,46,0.3);
+  }
+  .cta-title {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+  .cta-text { color: rgba(255,255,255,0.9); font-size: 14px; margin-bottom: 18px; line-height: 1.6; }
+  .cta-details {
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 18px;
+    line-height: 1.8;
+  }
+
+  .share-row { display: flex; gap: 10px; margin-top: 16px; justify-content: center; flex-wrap: wrap; }
+  .share-btn {
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: 'Lato', sans-serif;
+  }
+  .share-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+  .share-wa { background: #25D366; color: white; }
+  .share-copy { background: var(--light-gold); color: var(--dark); border: 2px solid var(--gold); }
+
+  /* BUTTONS */
+  .btn-primary {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--wine), #8B2240);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Lato', sans-serif;
+    letter-spacing: 0.5px;
+    box-shadow: 0 6px 24px rgba(107,26,46,0.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(107,26,46,0.45); }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .btn-gold {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--gold), #E8C46A);
+    color: var(--dark);
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Lato', sans-serif;
+    box-shadow: 0 6px 24px rgba(201,168,76,0.4);
+    letter-spacing: 0.5px;
+    margin-top: 12px;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+  }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(201,168,76,0.5); }
+
+  .btn-outline {
+    width: 100%;
+    padding: 14px;
+    background: transparent;
+    color: var(--wine);
+    border: 2px solid var(--wine);
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Lato', sans-serif;
+    margin-top: 10px;
+  }
+  .btn-outline:hover { background: var(--wine); color: white; }
+
+  .nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; gap: 12px; }
+  .btn-back {
+    padding: 12px 24px;
+    background: transparent;
+    border: 2px solid #d4c4a8;
+    border-radius: 12px;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--grey);
+    font-family: 'Lato', sans-serif;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .btn-back:hover { border-color: var(--grey); color: var(--dark); }
+  .btn-next {
+    flex: 1;
+    padding: 14px 24px;
+    background: linear-gradient(135deg, var(--wine), #8B2240);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Lato', sans-serif;
+    transition: all 0.2s;
+    box-shadow: 0 4px 16px rgba(107,26,46,0.3);
+  }
+  .btn-next:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(107,26,46,0.4); }
+  .btn-next:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+  /* Utils */
+  .hidden { display: none !important; }
+  .text-center { text-align: center; }
+  .mt-4 { margin-top: 16px; }
+  .divider { height: 1px; background: linear-gradient(90deg, transparent, #d4c4a8, transparent); margin: 24px 0; }
+
+  .confetti { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 999; }
+
+  .verset {
+    font-style: italic;
+    font-size: 13px;
+    color: var(--grey);
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #e5d9c5;
+  }
+
+  /* Scores badges */
+  .score-badge {
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 8px auto 16px;
+  }
+  .badge-low { background: #fde8e8; color: #c0392b; }
+  .badge-mid { background: #fef3cd; color: #b8860b; }
+  .badge-good { background: #e8f8e8; color: #27ae60; }
+  .badge-top { background: linear-gradient(135deg, var(--light-gold), #fff3d0); color: var(--wine); border: 1px solid var(--gold); }
+
+  @media (max-width: 520px) {
+    .card { padding: 32px 24px; }
+    .intro-title { font-size: 26px; }
+    .question-text { font-size: 19px; }
+    .field-row { grid-template-columns: 1fr; }
+  }
+
+  /* Animating answer */
+  @keyframes popIn {
+    0% { transform: scale(0.95); opacity: 0.7; }
+    60% { transform: scale(1.03); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .pop { animation: popIn 0.3s ease; }
+</style>
+</head>
+<body>
+
+<div class="hearts-bg" id="heartsBg"></div>
+
+<div class="card" id="mainCard">
+
+  <!-- ═══════════════════════ SCREEN: INTRO ═══════════════════════ -->
+  <div id="screenIntro">
+    <div class="card-gold-line"></div>
+    <div class="text-center">
+      <span class="intro-badge">🌹 Quiz Exclusif Couples Chrétiens</span>
+    </div>
+    <h1 class="intro-title text-center">Testez la <span>complicité</span> de votre couple en 2 minutes !</h1>
+    <span class="intro-emoji">💑</span>
+    <p class="intro-sub text-center">10 questions pour découvrir si vous êtes un duo de feu, de braise… ou si votre flamme a besoin d'un peu d'huile 😄<br><br>À la fin, on vous dit <strong>si votre couple est qualifié</strong> pour une soirée exceptionnelle à Abidjan.</p>
+    <div class="intro-promise">
+      ✨ <strong>100% gratuit</strong> — Résultats instantanés — Partageable avec votre partenaire
+    </div>
+    <button class="btn-primary" onclick="startQuiz()">Commencer le test 💖</button>
+    <p class="verset">"Deux valent mieux qu'un" — Ecclésiaste 4:9</p>
+  </div>
+
+  <!-- ═══════════════════════ SCREEN: QUIZ ═══════════════════════ -->
+  <div id="screenQuiz" class="hidden">
+    <div class="card-gold-line"></div>
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span id="progressLabel">Question 1 / 10</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="question-num" id="questionNum">Question 1</div>
+    <span class="question-emoji" id="questionEmoji">❤️</span>
+    <h2 class="question-text" id="questionText"></h2>
+
+    <div class="options" id="optionsContainer"></div>
+
+    <div class="nav-row">
+      <button class="btn-back" id="btnBack" onclick="prevQuestion()">← Retour</button>
+      <button class="btn-next" id="btnNext" onclick="nextQuestion()" disabled>Suivant →</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ SCREEN: INFOS ═══════════════════════ -->
+  <div id="screenInfos" class="hidden">
+    <div class="card-gold-line"></div>
+    <div class="text-center">
+      <span style="font-size:48px">🎉</span>
+      <h2 style="font-family:'Playfair Display',serif;font-size:24px;color:var(--dark);margin:12px 0 8px">Bravo ! Test terminé !</h2>
+      <p style="color:var(--grey);font-size:14px;margin-bottom:28px">Entrez vos deux prénoms pour recevoir vos résultats personnalisés</p>
+    </div>
+    <div class="couple-fields">
+      <div class="field-row">
+        <div>
+          <div class="field-label">PRÉNOM (LUI) 👨</div>
+          <input class="field-input" type="text" id="nom1" placeholder="Ex: Emmanuel" oninput="checkInfos()">
+        </div>
+        <div>
+          <div class="field-label">PRÉNOM (ELLE) 👩</div>
+          <input class="field-input" type="text" id="nom2" placeholder="Ex: Grâce" oninput="checkInfos()">
+        </div>
+      </div>
+    </div>
+    <button class="btn-primary mt-4" id="btnShowResult" onclick="showResult()" disabled style="margin-top:24px">Voir nos résultats 🔍</button>
+    <p class="verset">"Réjouis-toi de la femme de ta jeunesse." — Proverbes 5:18</p>
+  </div>
+
+  <!-- ═══════════════════════ SCREEN: RESULT ═══════════════════════ -->
+  <div id="screenResult" class="hidden">
+    <div class="card-gold-line"></div>
+
+    <div class="result-score-ring">
+      <svg viewBox="0 0 160 160">
+        <circle cx="80" cy="80" r="68" fill="none" stroke="#e8e0d0" stroke-width="12"/>
+        <circle cx="80" cy="80" r="68" fill="none" id="scoreCircle"
+          stroke="url(#scoreGrad)" stroke-width="12" stroke-linecap="round"
+          stroke-dasharray="427.2" stroke-dashoffset="427.2"/>
+        <defs>
+          <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#6B1A2E"/>
+            <stop offset="100%" style="stop-color:#C9A84C"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="score-text">
+        <div class="score-pct" id="scorePct">0%</div>
+        <div class="score-label-sm">Complicité</div>
+      </div>
+    </div>
+
+    <div class="text-center">
+      <span class="score-badge" id="scoreBadge"></span>
+    </div>
+
+    <h2 class="result-title" id="resultTitle"></h2>
+    <p class="result-subtitle" id="resultSubtitle"></p>
+    <p class="result-message" id="resultMessage"></p>
+
+    <div class="cta-box" id="ctaBox">
+      <div class="cta-title" id="ctaTitle"></div>
+      <p class="cta-text" id="ctaText"></p>
+      <div class="cta-details">
+        📅 <strong>14 Août 2026</strong> &nbsp;|&nbsp; 🏨 <strong>Platinum Hôtel, Cocody</strong><br>
+        🎟️ <strong>Places limitées — 50 couples seulement</strong>
+      </div>
+      <a href="https://forms.gle/QCP6q5MT6qx9PGDv7" 
+         class="btn-gold" target="_blank" id="ctaBtnEl">
+        📝 Je m'inscris maintenant
+      </a>
+    </div>
+
+    <div class="share-row">
+      <button class="share-btn share-wa" onclick="shareWhatsApp()">
+        <span>💬</span> Partager sur WhatsApp
+      </button>
+      <button class="share-btn share-copy" onclick="copyLink()">
+        <span>🔗</span> Copier le lien
+      </button>
+    </div>
+
+    <button class="btn-outline" onclick="restart()">🔄 Refaire le test</button>
+
+    <p class="verset">"Réjouis-toi de la femme de ta jeunesse." — Proverbes 5:18</p>
+  </div>
+
+</div>
+
+<canvas class="confetti" id="confettiCanvas"></canvas>
+
+<script>
+// ════════════════════════════════════════════════════
+//  DONNÉES DU QUIZ
+// ════════════════════════════════════════════════════
+const questions = [
+  {
+    emoji: "🌅",
+    text: "Le matin, comment ça se passe chez vous ?",
+    options: [
+      { text: "On se réveille côte à côte, câlins inclus 🤗", score: 3 },
+      { text: "On mange ensemble mais chacun regarde son téléphone 📱", score: 1 },
+      { text: "On se voit à peine, chacun est déjà dans ses affaires", score: 0 },
+      { text: "On se sourit et c'est déjà beaucoup pour nous 😅", score: 2 },
+    ]
+  },
+  {
+    emoji: "💬",
+    text: "Combien de fois par semaine vous riez VRAIMENT ensemble ?",
+    options: [
+      { text: "Tous les jours — on est nos propres humoristes 😂", score: 3 },
+      { text: "Souvent, quand on n'est pas trop fatigués", score: 2 },
+      { text: "Le week-end si on y pense", score: 1 },
+      { text: "Le rire… c'était avant 😬", score: 0 },
+    ]
+  },
+  {
+    emoji: "🙏",
+    text: "Vous priez ensemble à la maison ?",
+    options: [
+      { text: "Oui, régulièrement — c'est notre ancre", score: 3 },
+      { text: "Parfois, quand il y a un besoin urgent 🚨", score: 1 },
+      { text: "Rarement, mais on y pense 😇", score: 1 },
+      { text: "Chacun prie dans son coin — c'est déjà pas mal !", score: 2 },
+    ]
+  },
+  {
+    emoji: "❓",
+    text: "Votre partenaire peut deviner votre humeur sans que vous parliez ?",
+    options: [
+      { text: "Toujours ! On se lit comme un livre 📖", score: 3 },
+      { text: "Souvent, après 2-3 indices 🔍", score: 2 },
+      { text: "Parfois, mais il/elle rate souvent la cible 🎯", score: 1 },
+      { text: "Deviner ? Il/elle attend que je lui dise 😶", score: 0 },
+    ]
+  },
+  {
+    emoji: "🍽️",
+    text: "La dernière fois que vous avez dîné EN AMOUREUX (sans enfants, sans téléphone), c'était…",
+    options: [
+      { text: "Cette semaine ou le mois dernier 🥂", score: 3 },
+      { text: "Il y a 2-3 mois… à peu près", score: 2 },
+      { text: "Je réfléchis… ça fait longtemps 🤔", score: 1 },
+      { text: "Je me souviens plus… les enfants ont tout mangé 😭", score: 0 },
+    ]
+  },
+  {
+    emoji: "💭",
+    text: "Quand vous avez un problème, votre réflexe c'est…",
+    options: [
+      { text: "On en parle immédiatement — c'est notre règle", score: 3 },
+      { text: "J'attends le bon moment pour en parler", score: 2 },
+      { text: "Je gère seul(e) d'abord, puis j'informe", score: 1 },
+      { text: "Je garde pour moi… pourquoi stresser l'autre ?", score: 0 },
+    ]
+  },
+  {
+    emoji: "🎁",
+    text: "Votre partenaire vous a surpris(e) récemment avec un geste tendre ?",
+    options: [
+      { text: "Oui ! Il/elle est plein(e) d'attentions 💝", score: 3 },
+      { text: "Oui, aux occasions spéciales (anniversaire, etc.)", score: 2 },
+      { text: "Rarement, mais je garde espoir 🕯️", score: 1 },
+      { text: "Surprise ? C'est moi qui surprends, lui/elle attend 😅", score: 0 },
+    ]
+  },
+  {
+    emoji: "🏃",
+    text: "Vous avez un projet commun en ce moment (voyage, maison, ministère…) ?",
+    options: [
+      { text: "Oui, on construit ensemble — c'est excitant !", score: 3 },
+      { text: "On a des idées mais rien de concret encore", score: 2 },
+      { text: "Pas vraiment, chacun a ses projets", score: 1 },
+      { text: "Projet ? On survit déjà à la semaine 😄", score: 0 },
+    ]
+  },
+  {
+    emoji: "🔥",
+    text: "Soyons honnêtes : votre flamme conjugale en ce moment, c'est…",
+    options: [
+      { text: "Un grand feu — on est en pleine forme ❤️‍🔥", score: 3 },
+      { text: "Une bonne braise — stable et rassurante", score: 2 },
+      { text: "Une petite flamme qui cherche de l'oxygène 🕯️", score: 1 },
+      { text: "Hmm… on a besoin d'allumettes d'urgence 😂", score: 0 },
+    ]
+  },
+  {
+    emoji: "🌟",
+    text: "Si je vous proposais une soirée élégante en amoureux le 14 août, vous diriez…",
+    options: [
+      { text: "ON EST CHAUDS ! On réserve maintenant 🙋", score: 3 },
+      { text: "Bonne idée ! On va en parler ce soir", score: 2 },
+      { text: "C'est tentant… mais le prix ? 😬", score: 2 },
+      { text: "On verra… (= probablement non 😅)", score: 1 },
+    ]
+  },
+];
+
+// ════════════════════════════════════════════════════
+//  RÉSULTATS SELON LE SCORE
+// ════════════════════════════════════════════════════
+const results = [
+  {
+    min: 0, max: 30,
+    badge: "🚨 SOS Couple", badgeClass: "badge-low",
+    title: "Votre couple a besoin de soins intensifs !",
+    subtitle: "Mais la bonne nouvelle : vous AVEZ l'amour. Il a juste besoin de carburant.",
+    message: "Soyons francs entre frères et sœurs en Christ 😄 Votre complicité est un peu en mode «veille». Pas de panique — ce n'est pas la fin, c'est un signal. Et ce signal s'appelle : vous avez BESOIN d'une soirée exceptionnelle ensemble avant que vos voisins vous croient célibataires !",
+    ctaTitle: "🚨 INSCRIPTION D'URGENCE RECOMMANDÉE",
+    ctaText: "Le Dîner des Couples de Gloire a été conçu exactement pour vous. Rallumez la flamme dans un cadre élégant, avec de la musique live, un message inspirant et d'autres couples qui vous ressemblent. Le médecin prescrit : une soirée au Platinum Hôtel, sans négociation.",
+    urgency: "high"
+  },
+  {
+    min: 31, max: 18,
+    badge: "⚠️ Complicité en construction", badgeClass: "badge-low",
+    title: "Votre couple a du potentiel… mais il dort un peu !",
+    subtitle: "Il est temps de réveiller cette belle histoire d'amour.",
+    message: "Votre couple a de bonnes fondations mais la routine a commencé son petit travail de sape. Vous vous aimez — ça, c'est certain. Mais quand avez-vous fait quelque chose d'extraordinaire ENSEMBLE pour la dernière fois ? Exactement. C'est le moment.",
+    ctaTitle: "⚡ INSCRIPTION FORTEMENT CONSEILLÉE",
+    ctaText: "Le Dîner des Couples de Gloire est votre prochain rendez-vous obligatoire. Une soirée pour vous retrouver, rire, vous regarder dans les yeux et vous rappeler pourquoi vous avez dit oui. Ne laissez pas la routine gagner.",
+    urgency: "high"
+  },
+  {
+    min: 19, max: 24,
+    badge: "✨ Bon Couple", badgeClass: "badge-mid",
+    title: "Pas mal du tout ! Votre couple est sur la bonne voie.",
+    subtitle: "Mais les grands couples n'arrêtent jamais d'investir dans leur relation.",
+    message: "Votre complicité est réelle et votre amour est solide. Mais les couples qui durent et qui rayonnent sont ceux qui ne s'arrêtent JAMAIS de se choisir. Vous n'avez pas besoin d'être sauvés — vous avez besoin d'être célébrés ! Et ça, c'est exactement ce que nous faisons le 14 août.",
+    ctaTitle: "🎉 VOUS ÊTES ÉLIGIBLES AU BAL DES COUPLES DE GLOIRE !",
+    ctaText: "Votre score montre que vous méritez une belle soirée pour célébrer ce que vous avez construit. Rejoignez 50 couples chrétiens élégants au Platinum Hôtel. Vous allez adorer.",
+    urgency: "medium"
+  },
+  {
+    min: 25, max: 27,
+    badge: "💫 Très Bon Couple", badgeClass: "badge-good",
+    title: "Wow, votre couple est une belle histoire ! 🥹",
+    subtitle: "Vous faites partie des rares couples qui prennent soin de leur relation.",
+    message: "Votre complicité est authentique, votre joie à deux est visible et votre proximité est touchante. Franchement, on vous envie un peu 😊 Vous êtes exactement le type de couple qui INSPIRE les autres. Et les couples qui inspirent méritent d'être sur la plus belle scène.",
+    ctaTitle: "🏆 VOUS ÊTES OFFICIELLEMENT QUALIFIÉS !",
+    ctaText: "Le Dîner des Couples de Gloire est fait pour des couples comme vous. Venez briller, être célébrés et peut-être même être un témoignage vivant pour les autres couples. Votre présence est un cadeau pour toute la salle.",
+    urgency: "low"
+  },
+  {
+    min: 28, max: 30,
+    badge: "👑 Couple de Gloire", badgeClass: "badge-top",
+    title: "PARFAIT ! Vous êtes un couple de référence ! 👑",
+    subtitle: "Complicité maximale, amour rayonnant — vous méritez la scène royale !",
+    message: "Félicitations ! Votre score est exceptionnel. Votre couple est une source d'inspiration, un modèle de complicité et de joie à deux. Vous prouvez que l'amour chrétien, ça brille. Et les étoiles méritent un ciel à leur hauteur. Nous vous attendons sur le tapis rouge ! 🌹",
+    ctaTitle: "👑 INVITATION VIP — BAL DES COUPLES DE GLOIRE",
+    ctaText: "Avec un score pareil, vous êtes la crème de la crème. Le Platinum Hôtel vous attend avec la déco, la musique live et 49 autres couples qui vont être impressionnés par votre rayonnement. Réservez vite — les places d'honneur partent en premier !",
+    urgency: "vip"
+  }
+];
+
+// ════════════════════════════════════════════════════
+//  ÉTAT DU QUIZ
+// ════════════════════════════════════════════════════
+let currentQ = 0;
+let answers = new Array(questions.length).fill(null);
+let totalScore = 0;
+let coupleData = {};
+
+// ════════════════════════════════════════════════════
+//  FLOATING HEARTS
+// ════════════════════════════════════════════════════
+function initHearts() {
+  const bg = document.getElementById('heartsBg');
+  const emojis = ['❤️','💕','💖','🌹','✨','💝'];
+  for (let i = 0; i < 15; i++) {
+    const h = document.createElement('div');
+    h.className = 'heart-float';
+    h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    h.style.left = Math.random() * 100 + '%';
+    h.style.animationDuration = (8 + Math.random() * 12) + 's';
+    h.style.animationDelay = (Math.random() * 10) + 's';
+    h.style.fontSize = (14 + Math.random() * 16) + 'px';
+    bg.appendChild(h);
+  }
+}
+
+// ════════════════════════════════════════════════════
+//  QUIZ LOGIC
+// ════════════════════════════════════════════════════
+function show(id) {
+  ['screenIntro','screenQuiz','screenInfos','screenResult'].forEach(s => {
+    document.getElementById(s).classList.add('hidden');
+  });
+  document.getElementById(id).classList.remove('hidden');
+  document.getElementById('mainCard').classList.add('pop');
+  setTimeout(() => document.getElementById('mainCard').classList.remove('pop'), 300);
+}
+
+function startQuiz() {
+  currentQ = 0;
+  answers = new Array(questions.length).fill(null);
+  show('screenQuiz');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  document.getElementById('questionNum').textContent = `Question ${currentQ + 1}`;
+  document.getElementById('questionEmoji').textContent = q.emoji;
+  document.getElementById('questionText').textContent = q.text;
+  document.getElementById('progressLabel').textContent = `Question ${currentQ + 1} / ${questions.length}`;
+  const pct = Math.round((currentQ / questions.length) * 100);
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('progressFill').style.width = pct + '%';
+
+  const letters = ['A','B','C','D'];
+  const container = document.getElementById('optionsContainer');
+  container.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn' + (answers[currentQ] === i ? ' selected' : '');
+    btn.innerHTML = `<span class="option-letter">${letters[i]}.</span>${opt.text}`;
+    btn.onclick = () => selectOption(i);
+    container.appendChild(btn);
+  });
+
+  document.getElementById('btnBack').style.visibility = currentQ === 0 ? 'hidden' : 'visible';
+  document.getElementById('btnNext').disabled = answers[currentQ] === null;
+  document.getElementById('btnNext').textContent = currentQ === questions.length - 1 ? 'Voir mes résultats 🎯' : 'Suivant →';
+}
+
+function selectOption(i) {
+  answers[currentQ] = i;
+  document.querySelectorAll('.option-btn').forEach((btn, idx) => {
+    btn.classList.toggle('selected', idx === i);
+  });
+  document.getElementById('btnNext').disabled = false;
+}
+
+function nextQuestion() {
+  if (answers[currentQ] === null) return;
+  if (currentQ < questions.length - 1) {
+    currentQ++;
+    renderQuestion();
+  } else {
+    show('screenInfos');
+  }
+}
+
+function prevQuestion() {
+  if (currentQ > 0) { currentQ--; renderQuestion(); }
+}
+
+function checkInfos() {
+  const n1 = document.getElementById('nom1').value.trim();
+  const n2 = document.getElementById('nom2').value.trim();
+  document.getElementById('btnShowResult').disabled = !(n1 && n2);
+}
+
+function showResult() {
+  coupleData = {
+    nom1: document.getElementById('nom1').value.trim(),
+    nom2: document.getElementById('nom2').value.trim(),
+  };
+
+  // Calcul score
+  totalScore = answers.reduce((acc, ans, qi) => {
+    return acc + (ans !== null ? questions[qi].options[ans].score : 0);
+  }, 0);
+
+  const maxScore = questions.length * 3; // 30
+  const pct = Math.round((totalScore / maxScore) * 100);
+
+  // Trouver le bon résultat
+  let res;
+  if (pct <= 30) res = results[0];
+  else if (pct <= 50) res = results[1];
+  else if (pct <= 70) res = results[2];
+  else if (pct <= 90) res = results[3];
+  else res = results[4];
+
+  // Afficher
+  show('screenResult');
+
+  // Score animé
+  animateScore(pct);
+
+  const coupleName = `${coupleData.nom1} & ${coupleData.nom2}`;
+  document.getElementById('scorePct').textContent = pct + '%';
+  const badge = document.getElementById('scoreBadge');
+  badge.textContent = res.badge;
+  badge.className = 'score-badge ' + res.badgeClass;
+
+  document.getElementById('resultTitle').textContent = res.title;
+  document.getElementById('resultSubtitle').textContent = res.subtitle;
+  document.getElementById('resultMessage').textContent = res.message;
+  document.getElementById('ctaTitle').textContent = res.ctaTitle;
+  document.getElementById('ctaText').textContent = res.ctaText;
+
+  // Personnaliser le CTA selon urgence
+  const ctaBtn = document.getElementById('ctaBtnEl');
+  if (res.urgency === 'high') {
+    ctaBtn.textContent = '🚨 Je m\'inscris d\'urgence';
+    ctaBtn.style.background = 'linear-gradient(135deg, #C0392B, #E74C3C)';
+    ctaBtn.style.color = 'white';
+  } else if (res.urgency === 'vip') {
+    ctaBtn.textContent = '👑 Je réserve ma place VIP';
+    ctaBtn.style.background = 'linear-gradient(135deg, #C9A84C, #E8C46A)';
+    ctaBtn.style.color = '#1A0A10';
+  }
+
+  if (pct >= 70) launchConfetti();
+}
+
+function animateScore(targetPct) {
+  const circle = document.getElementById('scoreCircle');
+  const circumference = 427.2;
+  const target = circumference - (targetPct / 100) * circumference;
+  
+  let current = circumference;
+  const step = (circumference - target) / 60;
+  
+  const anim = setInterval(() => {
+    current -= step;
+    if (current <= target) { current = target; clearInterval(anim); }
+    circle.style.strokeDashoffset = current;
+  }, 16);
+}
+
+// ════════════════════════════════════════════════════
+//  CONFETTI
+// ════════════════════════════════════════════════════
+function launchConfetti() {
+  const canvas = document.getElementById('confettiCanvas');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const ctx = canvas.getContext('2d');
+  const colors = ['#C9A84C','#6B1A2E','#E8C46A','#FF6B9D','#fff'];
+  const particles = Array.from({length:80}, () => ({
+    x: Math.random() * canvas.width,
+    y: -10,
+    vx: (Math.random()-0.5) * 4,
+    vy: 2 + Math.random() * 3,
+    size: 6 + Math.random() * 8,
+    color: colors[Math.floor(Math.random()*colors.length)],
+    rot: Math.random() * 360,
+    rotV: (Math.random()-0.5) * 6,
+  }));
+  
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p => {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI/180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size/2, -p.size/4, p.size, p.size/2);
+      ctx.restore();
+      p.x += p.vx; p.y += p.vy;
+      p.rot += p.rotV;
+      p.vy += 0.05;
+    });
+    frame++;
+    if (frame < 120) requestAnimationFrame(draw);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  draw();
+}
+
+// ════════════════════════════════════════════════════
+//  PARTAGE
+// ════════════════════════════════════════════════════
+function shareWhatsApp() {
+  const maxScore = questions.length * 3;
+  const pct = Math.round((totalScore / maxScore) * 100);
+  const text = `💑 ${coupleData.nom1} & ${coupleData.nom2} ont testé leur complicité de couple : ${pct}% ! 🔥\n\nFaites le test vous aussi → ${window.location.href}\n\n#DînerDesCouples #CouplesChrétiensAbidjan`;
+  window.open('https://wa.me/2250555292927?text=' + encodeURIComponent(text), '_blank');
+}
+
+function copyLink() {
+  navigator.clipboard.writeText(window.location.href).then(() => {
+    const btn = document.querySelector('.share-copy');
+    btn.textContent = '✅ Lien copié !';
+    setTimeout(() => { btn.innerHTML = '<span>🔗</span> Copier le lien'; }, 2000);
+  });
+}
+
+function restart() {
+  currentQ = 0;
+  answers = new Array(questions.length).fill(null);
+  show('screenIntro');
+}
+
+// ════════════════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════════════════
+initHearts();
+</script>
+</body>
+</html>
